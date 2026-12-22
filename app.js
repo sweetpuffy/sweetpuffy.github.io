@@ -253,12 +253,17 @@
       const preset = logic.CARD_PRESETS[btn.dataset.preset];
       if (!preset) return;
       state.activePreset = preset.id;
-      state.cardTheme = preset.theme;
+      if (preset.theme && Object.prototype.hasOwnProperty.call(logic.CARD_THEMES, preset.theme)) {
+        state.cardTheme = preset.theme;
+      }
       state.cardTitle = preset.title;
       state.cardMessage = preset.message;
       state.cardSignature = preset.signature;
       syncInputsFromState();
       renderAll(true);
+      if (preset.id === 'otro' && cardTitleInput) {
+        cardTitleInput.focus();
+      }
     });
   });
 

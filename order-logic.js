@@ -114,6 +114,14 @@
         'Gracias por venir a compartir la dulce espera y llenar este día de amor y ternura.\nNos llevamos el recuerdo más lindo de estar juntos.',
       signature: 'Te esperamos con amor',
     }),
+    otro: Object.freeze({
+      id: 'otro',
+      label: 'Otro',
+      theme: '',
+      title: '',
+      message: '',
+      signature: '',
+    }),
   });
 
   function clampInt(value, min, max) {
@@ -266,6 +274,9 @@
       }
       if (state.cardSignature) {
         lines.push('  Firma: ' + state.cardSignature);
+      }
+      if (!state.cardTitle && !state.cardMessage && !state.cardSignature) {
+        lines.push('  Ocasión y dedicatoria: a coordinar por WhatsApp');
       }
     }
 

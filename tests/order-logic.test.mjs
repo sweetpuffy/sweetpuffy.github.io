@@ -21,17 +21,33 @@ test('CONTACT_EMAIL coincide con el correo de Sweet Puffy', () => {
   assert.equal(logic.CONTACT_EMAIL, 'sweetpuffy@gmail.com');
 });
 
-test('CARD_PRESETS contiene exactamente aniversario, mesadulce, gracias y baby', () => {
+test('CARD_PRESETS contiene exactamente aniversario, mesadulce, gracias, baby y otro', () => {
   assert.deepEqual(Object.keys(logic.CARD_PRESETS), [
     'aniversario',
     'mesadulce',
     'gracias',
     'baby',
+    'otro',
   ]);
   assert.equal(logic.CARD_PRESETS.precursor, undefined);
   assert.equal(logic.CARD_PRESETS.cumple, undefined);
   assert.equal(logic.CARD_PRESETS.aniversario.label, 'Aniversarios');
   assert.equal(logic.CARD_PRESETS.mesadulce.label, 'Mesa dulce');
+  assert.equal(logic.CARD_PRESETS.otro.label, 'Otro');
+  assert.equal(logic.CARD_PRESETS.otro.theme, '');
+  assert.equal(logic.CARD_PRESETS.otro.title, '');
+});
+
+test('buildWhatsAppMessage indica a coordinar cuando la tarjetita está vacía (opción Otro)', () => {
+  const msg = logic.buildWhatsAppMessage({
+    includeCard: true,
+    cardTheme: 'lila',
+    cardTitle: '',
+    cardMessage: '',
+    cardSignature: '',
+  });
+  assert.match(msg, /Tarjetita personalizada \(Lila Dulce\):/);
+  assert.match(msg, /Ocasión y dedicatoria: a coordinar por WhatsApp/);
 });
 
 test('clampInt valida límites, negativos, strings y valores no numéricos', () => {
