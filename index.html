@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sweet Puffy: bombones de nube (malvaviscos artesanales) hechos con amor en Santa Clara del Mar. Bolsitas de 80 g, cajas de 320 g, doble sabor y tarjetitas personalizadas.">
+  <meta name="theme-color" content="#ffe8f1">
+  <title>Sweet Puffy — Bombón de Nube · Malvavisco Artesanal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="order-logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Encabezado -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Sweet Puffy — Inicio">
+        <svg class="brand-cloud" viewBox="0 0 64 46" aria-hidden="true">
+          <path d="M18 40h29a11 11 0 0 0 2-21.8A13 13 0 0 0 24.4 13 10.5 10.5 0 0 0 18 40Z" fill="#ffe6f1" stroke="#ee528e" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="26" cy="26" r="2.2" fill="#562f73"/>
+          <circle cx="38" cy="26" r="2.2" fill="#562f73"/>
+          <ellipse cx="22" cy="29.5" rx="3" ry="1.8" fill="#ffa8c7"/>
+          <ellipse cx="42" cy="29.5" rx="3" ry="1.8" fill="#ffa8c7"/>
+          <path d="M29 29.5c1.5 2 4.5 2 6 0" fill="none" stroke="#562f73" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Sweet <span>Puffy</span></span>
+          <span class="brand-sub">Bombón de Nube</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#presentaciones">Presentaciones</a>
+        <a href="#sabores">Sabores</a>
+        <a href="#galeria">Fotos</a>
+        <a href="#personalizar">Tarjetas</a>
+        <a href="#mayorista">Mayorista</a>
+        <a href="#faq">Preguntas</a>
+        <a class="nav-cta" href="#armar-pedido">Consultar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <svg class="bg-sparkle" style="top: 32px; left: 4%; width: 76px;" viewBox="0 0 80 44" aria-hidden="true">
+        <path d="M22 38h36a12 12 0 0 0 2-23.8A15 15 0 0 0 30 9.5 11 11 0 0 0 22 38Z" fill="none" stroke="#ee528e" stroke-width="2.5" stroke-dasharray="5 5"/>
+      </svg>
+      <svg class="bg-sparkle" style="bottom: 24px; right: 5%; width: 62px;" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 6l4 20 20 4-20 4-4 20-4-20-20-4 20-4 4-20Z" fill="#d9c2ee"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Hechos con amor en Santa Clara del Mar</span>
+
+          <h1 class="hero-title">
+            <span class="word-sweet">Sweet</span> <span class="word-puffy">Puffy</span>
+          </h1>
+          <div class="hero-ribbon">Bombón de Nube · Malvavisco Artesanal</div>
+
+          <p class="hero-lead">
+            Malvaviscos cuadrados bien esponjosos, con textura de nube,
+            <strong>capas pastel multicolores</strong> y <strong>doble sabor en cada malva</strong>.
+            Ideales para darte un gustito, regalar con tarjetita personalizada o sumar a tu comercio.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#armar-pedido">Armar mi consulta</a>
+            <a class="btn btn-secondary" href="#personalizar">Diseñar tarjetita</a>
+          </div>
+
+          <ul class="hero-pills" aria-label="Características destacadas">
+            <li>☁️ Textura súper aireada</li>
+            <li>🍓 Sabores frutales surtidos</li>
+            <li>🚚 Mayorista a todo el país</li>
+            <li class="hero-ig-item">
+              <a
+                class="hero-ig-link"
+                href="https://www.instagram.com/sweetpuffy.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📸 @sweetpuffy.ar
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="assets/real-cubos-capas-1.jpg"
+              alt="Foto real de malvaviscos artesanales Sweet Puffy en cubos esponjosos con capas pastel de lila, celeste, rosa y amarillo crema"
+              width="1200"
+              height="900"
+            >
+          </div>
+          <div class="float-badge float-badge--top">⭐ Foto real · Doble sabor y capas</div>
+          <div class="float-badge float-badge--bottom">♡ Hechos con amor · Artesanales</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciales -->
+    <section class="highlights" aria-label="Por qué elegir Sweet Puffy">
+      <div class="container highlights-grid">
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">♡</div>
+          <div>
+            <h3>100% Artesanales</h3>
+            <p>Elaborados con dedicación en Santa Clara del Mar para que lleguen frescos y esponjosos.</p>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">💌</div>
+          <div>
+            <h3>Tarjetas personalizadas</h3>
+            <p>Sumá tu dedicatoria y color de nube para aniversarios, mesas dulces y agradecimientos.</p>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">✨</div>
+          <div>
+            <h3>Doble sabor estrella</h3>
+            <p>Nuestro favorito combina dos capas frutales pastel en un solo bocado suave y divertido.</p>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">📦</div>
+          <div>
+            <h3>Minorista y mayorista</h3>
+            <p>Por menor en Santa Clara del Mar y pedidos por mayor con envíos a todo el país.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="cloud-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0,54 L0,28 Q60,0 120,24 Q190,48 260,18 Q330,-8 410,22 Q480,46 560,18 Q640,-4 720,24 Q800,48 880,18 Q960,-6 1040,22 Q1120,48 1200,20 Q1280,-4 1360,24 Q1405,38 1440,24 L1440,54 Z" fill="rgba(255, 232, 241, 0.55)"/>
+      </svg>
+    </div>
+
+    <!-- Presentaciones -->
+    <section class="section section-tint-pink" id="presentaciones">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Elegí tu formato</span>
+          <h2>Dos presentaciones hechas para disfrutar y regalar</h2>
+          <p>Trabajamos precios actualizados por WhatsApp según cantidad y modalidad (minorista o mayorista).</p>
+        </div>
+
+        <div class="presentaciones-layout">
+          <div class="presentaciones-cards">
+            <article class="pack-card">
+              <span class="pack-badge">Para probar o regalar</span>
+              <div class="pack-head">
+                <h3>Bolsita</h3>
+                <span class="pack-weight">80 g</span>
+              </div>
+              <p>La medida justa para darte un mimo dulce, armar bolsitas de cumpleaños o sumar como souvenir con tarjetita.</p>
+              <ul class="pack-list">
+                <li>Sabores frutales surtidos según lote</li>
+                <li>Ideal para regalos y detalles especiales</li>
+                <li>Opción de sumar tarjeta personalizada</li>
+              </ul>
+              <div class="pack-price-note">Precio a consultar por WhatsApp</div>
+              <button type="button" class="btn btn-primary btn-full" data-pick-pack="bags80">
+                Consultar bolsita de 80 g
+              </button>
+            </article>
+
+            <article class="pack-card pack-card--featured">
+              <span class="pack-badge">Ideal para compartir y combinar</span>
+              <div class="pack-head">
+                <h3>Caja</h3>
+                <span class="pack-weight">320 g</span>
+              </div>
+              <p>Más volumen para disfrutar en familia, eventos o revender. Cuantas más cajas sumás, más variedad podés recibir.</p>
+              <ul class="pack-list">
+                <li>Mínimo 1 sabor por cada caja de 320 g</li>
+                <li>Ej.: en 3 cajas podés tener hasta 3 sabores distintos</li>
+                <li>Muchas veces incluye nuestro favorito doble sabor</li>
+              </ul>
+              <div class="pack-price-note">Precio a consultar por WhatsApp</div>
+              <button type="button" class="btn btn-purple btn-full" data-pick-pack="boxes320">
+                Consultar caja de 320 g
+              </button>
+            </article>
+          </div>
+
+          <figure class="pack-photo-card" style="margin: 0;">
+            <img
+              src="assets/presentaciones-bolsa-caja.jpg"
+              alt="Referencia visual de presentación en bolsita con moño rosa de 80 gramos y caja pastel abierta de 320 gramos con malvaviscos de doble capa"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+            <figcaption class="pack-photo-caption">
+              Imagen ilustrativa de nuestras dos presentaciones: <strong>bolsita de 80 g</strong> y <strong>caja de 320 g</strong>.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Etiqueta real e ingredientes -->
+        <div class="label-block">
+          <div class="label-img-wrap">
+            <img
+              src="assets/etiqueta-sweet-puffy-limpia.jpg"
+              alt="Etiqueta real de Sweet Puffy Bombón de Nube con logo rosa y violeta, lista de ingredientes y teléfono 223 526 9826"
+              width="580"
+              height="870"
+              loading="lazy"
+            >
+          </div>
+          <div class="label-content">
+            <span class="eyebrow">Transparencia artesanal</span>
+            <h3>Nuestra etiqueta e ingredientes claros</h3>
+            <p>
+              Cada pack sale identificado con la identidad de <strong>Sweet Puffy</strong>, elaborado en Santa Clara del Mar y con los ingredientes detallados de forma clara y honesta.
+            </p>
+
+            <ul class="ingredients-grid" aria-label="Ingredientes">
+              <li><span aria-hidden="true">🍮</span> Gelatinas comerciales</li>
+              <li><span aria-hidden="true">🧊</span> Azúcar</li>
+              <li><span aria-hidden="true">🥚</span> Albúmina</li>
+              <li><span aria-hidden="true">🍯</span> Miel</li>
+            </ul>
+
+            <div class="celiac-callout" role="note">
+              <span class="celiac-badge" aria-hidden="true">i</span>
+              <span>Nuestros malvaviscos se elaboran con gelatinas comerciales, azúcar, albúmina y miel. Sin embargo, el producto final no cuenta con certificación de libre de gluten, por lo que no podemos garantizar que sea apto para personas celíacas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sabores -->
+    <section class="section" id="sabores">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Sabores frutales surtidos</span>
+          <h2>Un festival de colores pastel y fruta</h2>
+          <p>Trabajamos con lotes frescos y surtidos para que cada pedido sea una linda sorpresa dulce.</p>
+        </div>
+
+        <div class="double-flavor-banner">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 12px;">⭐ Estrella de la casa</span>
+            <h3>Nuestro favorito: doble sabor en cada malvavisco</h3>
+            <p>
+              Lo que más enamora de Sweet Puffy es combinar <strong>dos sabores frutales en capas</strong> dentro del mismo cubito esponjoso. ¡Dos aromas, dos colores pastel y el doble de suavidad en cada bocado!
+            </p>
+          </div>
+          <div class="duo-swatches" aria-label="Ejemplos de combinaciones de doble sabor">
+            <div class="duo-cube">
+              <div class="duo-cube-visual">
+                <span style="background: #f5b3cc;"></span>
+                <span style="background: #fff6e8;"></span>
+              </div>
+              <small>Frambuesa<br>+ Crema</small>
+            </div>
+            <div class="duo-cube">
+              <div class="duo-cube-visual">
+                <span style="background: #ccb3e8;"></span>
+                <span style="background: #ffc3d8;"></span>
+              </div>
+              <small>Arándano<br>+ Frutilla</small>
+            </div>
+            <div class="duo-cube">
+              <div class="duo-cube-visual">
+                <span style="background: #ffd1b5;"></span>
+                <span style="background: #fff0a8;"></span>
+              </div>
+              <small>Durazno<br>+ Ananá</small>
+            </div>
+          </div>
+        </div>
+
+        <ul class="flavors-grid" aria-label="Sabores frutales que pueden venir en los lotes">
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #ffd1e1, #f58cb4);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6.5c1-1.6 2.5-2.5 3-2.5s2 .9 3 2.5" stroke="#2d7a46" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 5.2L9.4 4M12 5.2l2.6-1.2" stroke="#3da35d" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="9.2" cy="9.4" r="2.7" fill="#d92b6b"/>
+                <circle cx="14.8" cy="9.4" r="2.7" fill="#c7225f"/>
+                <circle cx="12" cy="10.4" r="2.8" fill="#ec3d7e"/>
+                <circle cx="8.6" cy="13.5" r="2.7" fill="#c7225f"/>
+                <circle cx="15.4" cy="13.5" r="2.7" fill="#d92b6b"/>
+                <circle cx="12" cy="14.5" r="2.9" fill="#ec3d7e"/>
+                <circle cx="10.2" cy="17.8" r="2.5" fill="#d92b6b"/>
+                <circle cx="13.8" cy="17.8" r="2.5" fill="#c7225f"/>
+                <circle cx="12" cy="19.1" r="2.2" fill="#e63374"/>
+              </svg>
+            </span>
+            <strong>Frambuesa</strong>
+            <span>Dulce y vibrante</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #dfd4ff, #9b88dc);" aria-hidden="true">💜</span>
+            <strong>Arándano</strong>
+            <span>Suave y aromático</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #ffd6de, #f47a96);" aria-hidden="true">🍓</span>
+            <strong>Frutilla</strong>
+            <span>Un clásico infaltable</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #ebd2f7, #a468c8);" aria-hidden="true">🍇</span>
+            <strong>Uva</strong>
+            <span>Intenso y divertido</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #ffe2cc, #f8ad7d);" aria-hidden="true">🍑</span>
+            <strong>Durazno</strong>
+            <span>Delicado y frutal</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #fff5be, #f3d25e);" aria-hidden="true">🍍</span>
+            <strong>Ananá</strong>
+            <span>Fresco y tropical</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #ffd0da, #e55b7a);" aria-hidden="true">🍒</span>
+            <strong>Cereza</strong>
+            <span>Intensa y tentadora</span>
+          </li>
+          <li class="flavor-chip">
+            <span class="flavor-dot" style="background: linear-gradient(135deg, #dff7d4, #8fd47e);" aria-hidden="true">🍏</span>
+            <strong>Manzana</strong>
+            <span>Fresca y suave</span>
+          </li>
+        </ul>
+
+        <div class="flavors-rule" role="note">
+          <span class="flavors-rule-icon" aria-hidden="true">💡</span>
+          <div>
+            <h4>¿Cómo funciona el surtido?</h4>
+            <p>
+              <strong>No trabajamos con sabores a elección por unidad:</strong> preparamos tandas de sabores frutales surtidos (¡y muchos más según el lote del día!).
+              En presentaciones de <strong>caja de 320 g</strong> hacemos un <strong>mínimo de 1 sabor por caja</strong>: por ejemplo, llevando <strong>3 cajas podés disfrutar hasta 3 sabores diferentes</strong>, y muchas veces en versión <strong>doble sabor</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cloud-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0,54 L0,28 Q65,2 130,26 Q210,50 290,18 Q370,-6 450,24 Q530,48 610,18 Q690,-4 770,24 Q850,48 930,20 Q1010,-6 1090,22 Q1170,48 1250,20 Q1330,-4 1410,24 L1440,28 L1440,54 Z" fill="rgba(255, 232, 241, 0.52)"/>
+      </svg>
+    </div>
+
+    <!-- Galería de fotos reales e Instagram -->
+    <section class="section section-tint-pink" id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Fotos reales · Hechos en Santa Clara del Mar</span>
+          <h2>Así salen de nuestra cocina</h2>
+          <p>Cortes artesanales, textura súper aireada y colores pastel reales. Tocá cualquier foto para verla en detalle.</p>
+        </div>
+
+        <div class="gallery-grid" aria-label="Galería de fotos reales de Sweet Puffy">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="assets/real-cubos-capas-1.jpg"
+              data-lightbox-caption="Cubitos esponjosos en capas pastel"
+              aria-label="Ampliar foto: Cubitos esponjosos en capas pastel"
+            >
+              <img
+                src="assets/real-cubos-capas-1.jpg"
+                alt="Dos cubos reales de malvaviscos artesanales en capas pastel lila, celeste, rosa y amarillo crema"
+                width="900"
+                height="675"
+                loading="lazy"
+              >
+            </button>
+            <figcaption>Cubitos esponjosos en capas pastel</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="assets/real-tiras-artesanales-1.jpg"
+              data-lightbox-caption="Tiras recién cortadas, textura de nube"
+              aria-label="Ampliar foto: Tiras recién cortadas, textura de nube"
+            >
+              <img
+                src="assets/real-tiras-artesanales-1.jpg"
+                alt="Tiras recién cortadas de malvaviscos artesanales multicolores con textura súper aireada"
+                width="900"
+                height="675"
+                loading="lazy"
+              >
+            </button>
+            <figcaption>Tiras recién cortadas, textura de nube</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="assets/real-cubos-capas-2.jpg"
+              data-lightbox-caption="Colores suaves y sabores frutales surtidos"
+              aria-label="Ampliar foto: Colores suaves y sabores frutales surtidos"
+            >
+              <img
+                src="assets/real-cubos-capas-2.jpg"
+                alt="Acercamiento de cubos y planchas de malvaviscos pastel en tonos lila, celeste, rosa y crema"
+                width="900"
+                height="675"
+                loading="lazy"
+              >
+            </button>
+            <figcaption>Colores suaves y sabores frutales surtidos</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="assets/real-tiras-artesanales-2.jpg"
+              data-lightbox-caption="Elaboración 100% artesanal en lotes frescos"
+              aria-label="Ampliar foto: Elaboración 100% artesanal en lotes frescos"
+            >
+              <img
+                src="assets/real-tiras-artesanales-2.jpg"
+                alt="Vista de tiras artesanales Sweet Puffy recién elaboradas antes de armar las bolsitas y cajas"
+                width="900"
+                height="675"
+                loading="lazy"
+              >
+            </button>
+            <figcaption>Elaboración 100% artesanal en lotes frescos</figcaption>
+          </figure>
+        </div>
+
+        <div class="ig-banner">
+          <div class="ig-banner-copy">
+            <div class="ig-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4.5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Seguinos en Instagram <span>@sweetpuffy.ar</span></h3>
+              <p>Mirá cada lote recién salido, nuevos colores en capas, promos y pedidos personalizados para regalos y eventos.</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-instagram"
+            href="https://www.instagram.com/sweetpuffy.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Seguir a @sweetpuffy.ar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cloud-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0,54 L0,24 Q75,52 150,20 Q230,-8 310,24 Q390,50 470,22 Q550,-4 630,24 Q720,50 810,20 Q900,-8 990,22 Q1080,48 1170,18 Q1260,-4 1350,24 Q1400,38 1440,22 L1440,54 Z" fill="rgba(244, 236, 250, 0.78)"/>
+      </svg>
+    </div>
+
+    <!-- Diseñador de Tarjetita -->
+    <section class="section section-tint-lilac" id="personalizar">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Sección estrella · Regalos y souvenirs</span>
+          <h2>Probá tu tarjetita personalizada en vivo</h2>
+          <p>Elegí el color de la nube, inspirate con una ocasión rápida y escribí tu mensaje. Después sumala directo a tu consulta de WhatsApp.</p>
+        </div>
+
+        <div class="designer-grid">
+          <form class="designer-controls" id="card-form" onsubmit="return false;">
+            <div>
+              <span class="control-label">Color de la nube y la tarjeta</span>
+              <div class="theme-swatches" role="group" aria-label="Elegir color de la tarjeta">
+                <button type="button" class="theme-btn" data-theme="celeste" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #8fc8f5;" aria-hidden="true"></span>
+                  Celeste
+                </button>
+                <button type="button" class="theme-btn" data-theme="rosa" aria-pressed="true">
+                  <span class="swatch-dot" style="background: #f48fb5;" aria-hidden="true"></span>
+                  Rosa
+                </button>
+                <button type="button" class="theme-btn" data-theme="lila" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #b695d8;" aria-hidden="true"></span>
+                  Lila
+                </button>
+                <button type="button" class="theme-btn" data-theme="durazno" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #f8b994;" aria-hidden="true"></span>
+                  Durazno
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="control-label">Inspiración rápida por ocasión</span>
+              <div class="preset-row" role="group" aria-label="Plantillas de ocasión">
+                <button type="button" class="preset-btn is-active" data-preset="aniversario">Aniversarios</button>
+                <button type="button" class="preset-btn" data-preset="mesadulce">Mesa dulce</button>
+                <button type="button" class="preset-btn" data-preset="gracias">Agradecimiento</button>
+                <button type="button" class="preset-btn" data-preset="baby">Baby Shower</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label" for="card-title-input">
+                <span>Título de la cinta</span>
+                <span class="char-count" id="card-title-count">19/42</span>
+              </label>
+              <input
+                class="field-input"
+                type="text"
+                id="card-title-input"
+                maxlength="42"
+                placeholder="Ej.: Para alguien muy especial"
+              >
+            </div>
+
+            <div>
+              <label class="control-label" for="card-message-input">
+                <span>Dedicatoria</span>
+                <span class="char-count" id="card-message-count">0/220</span>
+              </label>
+              <textarea
+                class="field-textarea"
+                id="card-message-input"
+                maxlength="220"
+                rows="4"
+                placeholder="Escribí el mensaje que querés regalar..."
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="control-label" for="card-signature-input">
+                <span>Firma</span>
+                <span class="char-count" id="card-signature-count">0/36</span>
+              </label>
+              <input
+                class="field-input"
+                type="text"
+                id="card-signature-input"
+                maxlength="36"
+                placeholder="Ej.: Con cariño, Tu Familia"
+              >
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="attach-card-btn">
+              Sumar esta tarjeta a mi consulta ↓
+            </button>
+          </form>
+
+          <div class="preview-column">
+            <div class="card-preview" id="card-preview" data-theme="rosa" aria-live="polite">
+              <div class="card-preview-inner">
+                <span class="card-corner-heart card-corner-heart--tl" aria-hidden="true">♥</span>
+                <span class="card-corner-heart card-corner-heart--tr" aria-hidden="true">♥</span>
+                <span class="card-corner-heart card-corner-heart--bl" aria-hidden="true">♥</span>
+                <span class="card-corner-heart card-corner-heart--br" aria-hidden="true">♥</span>
+
+                <svg class="card-cloud-svg" viewBox="0 0 160 100" aria-hidden="true">
+                  <path class="card-cloud-body" d="M35 80h90c14 0 23-9 23-21 0-10-7-19-18-21-2-14-14-24-28-24-9 0-17 4-22 11-4-3-9-5-15-5-13 0-24 10-25 23-11 2-19 11-19 22 0 10 8 15 14 15Z" stroke-linejoin="round"/>
+                  <path class="card-cloud-eye" d="M58 50q5-8 10 0"/>
+                  <path class="card-cloud-eye" d="M92 50q5-8 10 0"/>
+                  <ellipse class="card-cloud-blush" cx="53" cy="60" rx="8" ry="4.5"/>
+                  <ellipse class="card-cloud-blush" cx="107" cy="60" rx="8" ry="4.5"/>
+                  <path class="card-cloud-mouth" d="M72 58c2 9 14 9 16 0Z"/>
+                  <ellipse class="card-cloud-paw" cx="54" cy="80" rx="11" ry="8"/>
+                  <ellipse class="card-cloud-paw" cx="106" cy="80" rx="11" ry="8"/>
+                </svg>
+
+                <div class="card-ribbon">
+                  <h3 class="card-ribbon-title" id="preview-title">¡Feliz aniversario!</h3>
+                </div>
+
+                <p class="card-preview-message" id="preview-message"></p>
+
+                <div class="card-preview-footer">
+                  <span class="card-preview-withlove">Con mucho cariño,</span>
+                  <span class="card-preview-signature" id="preview-signature">Con todo mi amor</span>
+                  <div class="card-preview-divider" aria-hidden="true">♡</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="real-card-sample">
+              <img
+                src="assets/tarjeta-precursor-ejemplo.jpg"
+                alt="Ejemplo real de tarjeta personalizada de Sweet Puffy con nube celeste sonriente y mensaje de agradecimiento"
+                width="224"
+                height="224"
+                loading="lazy"
+              >
+              <div>
+                <h4>Así lucen nuestras tarjetas reales</h4>
+                <p>Las preparamos con el mismo estilo tierno y artesanal para acompañarte en cada aniversario, mesa dulce o agradecimiento especial.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minorista y Mayorista -->
+    <section class="section" id="mayorista">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Alcance y envíos</span>
+          <h2>Llevamos nuestras nubes donde estés</h2>
+          <p>Elegí la modalidad que mejor se adapte a vos y consultanos costos de entrega o envío.</p>
+        </div>
+
+        <div class="sales-grid">
+          <article class="sales-card">
+            <span class="sales-icon" aria-hidden="true">🏖️</span>
+            <h3>Por menor · Santa Clara del Mar</h3>
+            <p>Perfecto para disfrutar en casa, llevar a una reunión o encargar un regalo especial con tarjetita.</p>
+            <ul class="sales-list">
+              <li>Bolsitas de 80 g y cajas de 320 g</li>
+              <li>Entrega y coordinación local en Santa Clara del Mar</li>
+              <li>Atención cercana y personalizada por WhatsApp</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-pick-mode="minorista">
+              Consultar por menor
+            </button>
+          </article>
+
+          <article class="sales-card sales-card--wholesale">
+            <span class="sales-icon" aria-hidden="true">🚚</span>
+            <h3>Por mayor · Todo el país</h3>
+            <p>Ideal para revendedores, dietéticas, regalerías, kioscos gourmet, mesas dulces y eventos en toda Argentina.</p>
+            <ul class="sales-list">
+              <li>Envíos a todo el país (condiciones a consultar)</li>
+              <li>Listas por cantidad en bolsitas de 80 g y cajas de 320 g</li>
+              <li>Sabores surtidos con opción favorita doble sabor</li>
+            </ul>
+            <button type="button" class="btn btn-purple" data-pick-mode="mayorista">
+              Consultar por mayor
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="cloud-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0,54 L0,26 Q70,2 140,26 Q220,48 300,18 Q380,-6 460,24 Q540,48 620,20 Q700,-4 780,24 Q860,48 940,18 Q1020,-6 1100,24 Q1180,48 1260,18 Q1340,-2 1440,28 L1440,54 Z" fill="rgba(234, 246, 255, 0.78)"/>
+      </svg>
+    </div>
+
+    <!-- Armador de Consulta WhatsApp -->
+    <section class="section section-tint-sky" id="armar-pedido">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Rápido y sin compromiso</span>
+          <h2>Armá tu consulta y mandanos por WhatsApp</h2>
+          <p>Te generamos el mensaje listo para que solo tengas que tocar enviar y te pasamos precios y disponibilidad.</p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-panel">
+            <div>
+              <span class="control-label">1. ¿Cómo querés comprar?</span>
+              <div class="mode-toggle" role="group" aria-label="Modalidad de compra">
+                <button type="button" class="mode-btn" data-mode-btn="minorista" aria-pressed="true">
+                  Por menor (Santa Clara)
+                </button>
+                <button type="button" class="mode-btn" data-mode-btn="mayorista" aria-pressed="false">
+                  Por mayor (Todo el país)
+                </button>
+              </div>
+            </div>
+
+            <div class="qty-grid">
+              <span class="control-label" style="margin-bottom: -4px;">2. Cantidades aproximadas (opcional)</span>
+
+              <div class="qty-row">
+                <div class="qty-meta">
+                  <strong>Bolsitas de 80 g</strong>
+                  <span>Sabores surtidos · precio a consultar</span>
+                </div>
+                <div class="stepper" role="group" aria-label="Cantidad de bolsitas de 80 gramos">
+                  <button type="button" class="stepper-btn" data-step-target="bags80" data-step-delta="-1" aria-label="Restar una bolsita de 80 g">−</button>
+                  <input class="stepper-input" type="number" id="qty-bags80" min="0" max="500" step="1" value="0" aria-label="Bolsitas de 80 g">
+                  <button type="button" class="stepper-btn" data-step-target="bags80" data-step-delta="1" aria-label="Sumar una bolsita de 80 g">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row">
+                <div class="qty-meta">
+                  <strong>Cajas de 320 g</strong>
+                  <span>Mín. 1 sabor por caja · ideal doble sabor</span>
+                </div>
+                <div class="stepper" role="group" aria-label="Cantidad de cajas de 320 gramos">
+                  <button type="button" class="stepper-btn" data-step-target="boxes320" data-step-delta="-1" aria-label="Restar una caja de 320 g">−</button>
+                  <input class="stepper-input" type="number" id="qty-boxes320" min="0" max="500" step="1" value="0" aria-label="Cajas de 320 g">
+                  <button type="button" class="stepper-btn" data-step-target="boxes320" data-step-delta="1" aria-label="Sumar una caja de 320 g">+</button>
+                </div>
+              </div>
+
+              <p class="box-hint" id="box-hint" aria-live="polite" hidden></p>
+            </div>
+
+            <div>
+              <label class="card-check-row" for="include-card-checkbox">
+                <input type="checkbox" id="include-card-checkbox">
+                <span>
+                  <strong>Incluir tarjetita personalizada en la consulta</strong>
+                  <span>Se enviará el diseño y la dedicatoria que armaste arriba.</span>
+                </span>
+              </label>
+
+              <div class="card-summary-pill" id="card-summary-pill" hidden>
+                <span id="card-summary-text"></span>
+                <a href="#personalizar">Editar tarjeta</a>
+              </div>
+            </div>
+
+            <div class="fields-two">
+              <div>
+                <label class="control-label" for="customer-name-input">Tu nombre (opcional)</label>
+                <input class="field-input" type="text" id="customer-name-input" maxlength="60" placeholder="Ej.: Camila">
+              </div>
+              <div>
+                <label class="control-label" for="notes-input">Localidad o consulta extra (opcional)</label>
+                <input class="field-input" type="text" id="notes-input" maxlength="220" placeholder="Ej.: Envío a Córdoba">
+              </div>
+            </div>
+          </div>
+
+          <aside class="wa-preview-panel" aria-label="Vista previa del mensaje de WhatsApp">
+            <div class="wa-preview-head">
+              <div class="wa-avatar" aria-hidden="true">☁️</div>
+              <div>
+                <h3>Sweet Puffy · WhatsApp</h3>
+                <p>223 526 9826 · Respuesta directa</p>
+              </div>
+            </div>
+
+            <div class="wa-chat-bg">
+              <pre class="wa-bubble" id="wa-message-preview"></pre>
+            </div>
+
+            <div class="wa-actions">
+              <a
+                class="btn btn-whatsapp btn-full"
+                id="wa-send-link"
+                href="https://wa.me/5492235269826"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultar por WhatsApp
+              </a>
+              <button type="button" class="btn btn-ghost btn-full btn-sm" id="copy-message-btn">
+                Copiar mensaje
+              </button>
+              <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+              <p class="wa-email-note">
+                ¿Preferís escribir por mail? <a href="mailto:sweetpuffy@gmail.com">sweetpuffy@gmail.com</a>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas Frecuentes -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dudas frecuentes</span>
+          <h2>Todo lo que necesitás saber</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Puedo elegir los sabores exactos de mi pedido?</summary>
+            <p>
+              Trabajamos con sabores frutales surtidos (frambuesa, arándano, frutilla, uva, durazno, ananá, cereza, manzana y más variedad según lote), por eso no armamos sabores a elección sueltos.
+              En <strong>cajas de 320 g</strong> garantizamos un <strong>mínimo de 1 sabor por caja</strong>: por ejemplo, en 3 cajas podés tener hasta 3 sabores diferentes, y muchas veces salen en nuestra versión favorita de <strong>doble sabor</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Son aptos para personas celíacas? ¿Qué ingredientes llevan?</summary>
+            <p>
+              Nuestros malvaviscos se elaboran con <strong>gelatinas comerciales, azúcar, albúmina y miel</strong>. Sin embargo, el producto final <strong>no cuenta con certificación de libre de gluten</strong>, por lo que no podemos garantizar que sea apto para personas celíacas. Si tenés alguna duda sobre ingredientes o alérgenos, escribinos por WhatsApp antes de hacer tu pedido.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué no figuran precios en la página?</summary>
+            <p>
+              Los valores se actualizan según modalidad (por menor o por mayor), cantidad y personalización de tarjetitas. Usá el armador de consulta para escribirnos en un clic y te pasamos el precio actualizado al instante.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Hacen envíos a otras ciudades?</summary>
+            <p>
+              Las compras <strong>por menor</strong> son en <strong>Santa Clara del Mar</strong>. Las ventas <strong>por mayor</strong> cuentan con envíos a <strong>todo el país</strong>; escribinos contándonos tu localidad y cantidad estimada para coordinar costos y transporte.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo encargo tarjetitas personalizadas para souvenirs o regalos?</summary>
+            <p>
+              Podés probar tu texto y color favorito en el diseñador de arriba, tocar <em>“Sumar esta tarjeta a mi consulta”</em> y enviarnos el mensaje por WhatsApp. Te confirmamos tiempos de preparación según la cantidad que necesites.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio">
+            <svg class="brand-cloud" viewBox="0 0 64 46" aria-hidden="true">
+              <path d="M18 40h29a11 11 0 0 0 2-21.8A13 13 0 0 0 24.4 13 10.5 10.5 0 0 0 18 40Z" fill="#ffe6f1" stroke="#ee528e" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="26" cy="26" r="2.2" fill="#562f73"/>
+              <circle cx="38" cy="26" r="2.2" fill="#562f73"/>
+              <path d="M29 29.5c1.5 2 4.5 2 6 0" fill="none" stroke="#562f73" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Sweet <span>Puffy</span></span>
+              <span class="brand-sub">Bombón de Nube</span>
+            </span>
+          </a>
+          <p>
+            Malvaviscos artesanales hechos con amor en Santa Clara del Mar. Sabores frutales surtidos, doble sabor y tarjetitas personalizadas.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Secciones</h4>
+          <ul class="footer-links">
+            <li><a href="#presentaciones">Presentaciones (80 g y 320 g)</a></li>
+            <li><a href="#sabores">Sabores y doble sabor</a></li>
+            <li><a href="#galeria">Fotos reales</a></li>
+            <li><a href="#personalizar">Diseñador de tarjetitas</a></li>
+            <li><a href="#mayorista">Minorista y mayorista</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto directo</h4>
+          <ul class="footer-links">
+            <li>Santa Clara del Mar, Argentina</li>
+            <li>
+              <a
+                href="https://wa.me/5492235269826?text=%C2%A1Hola%20Sweet%20Puffy!%20Quisiera%20consultar%20precios%20y%20disponibilidad."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: 223 526 9826
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/sweetpuffy.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram: @sweetpuffy.ar
+              </a>
+            </li>
+            <li>
+              <a href="mailto:sweetpuffy@gmail.com">Email: sweetpuffy@gmail.com</a>
+            </li>
+            <li><a href="#armar-pedido">Armar consulta guiada</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Sweet Puffy · Hechos con amor en Santa Clara del Mar</span>
+        <span>Malvavisco artesanal · Bombón de Nube</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox de galería de fotos reales -->
+  <dialog class="lightbox" id="photo-lightbox" aria-label="Vista ampliada de foto">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar vista ampliada">×</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightbox-img" src="assets/real-cubos-capas-1.jpg" alt="">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    class="wa-float"
+    id="wa-float-link"
+    href="https://wa.me/5492235269826?text=%C2%A1Hola%20Sweet%20Puffy!%20Quisiera%20consultar%20precios%20y%20disponibilidad."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Consultar a Sweet Puffy por WhatsApp al 223 526 9826"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.02.8.8-2.94-.2-.3A8.2 8.2 0 1 1 12.04 20.1Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.28.18-.53.06a6.72 6.72 0 0 1-1.98-1.22 7.46 7.46 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5s.25-.29.37-.43.16-.25.25-.41.04-.31-.02-.43-.55-1.32-.75-1.8c-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.43.06-.65.31s-.86.84-.86 2.04.88 2.36 1 2.52 1.73 2.64 4.2 3.7c.59.25 1.05.4 1.4.51.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.17s.2-1.07.14-1.17-.22-.16-.47-.28Z"/>
+    </svg>
+    <span class="wa-float-label">223 526 9826</span>
+  </a>
+</body>
+</html>

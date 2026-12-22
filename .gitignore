@@ -1,0 +1,14 @@
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Imágenes de respaldo sin usar en la página publicada
+assets/etiqueta-sweet-puffy.jpg
+assets/hero-malvaviscos-doble-sabor.jpg
