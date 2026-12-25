@@ -477,7 +477,6 @@ textarea {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 14px;
-  overflow: hidden;
   background: #f3eff2;
 }
 
@@ -487,6 +486,7 @@ textarea {
   display: block;
   object-fit: cover;
   object-position: center;
+  border-radius: 14px;
 }
 
 .hero-pills {
@@ -565,7 +565,7 @@ textarea {
 
 .cloud-chip--3 {
   color: #1e467a;
-  transform: translate3d(20px, 210px, 0);
+  transform: translate3d(20px, 42px, 0);
 }
 
 .cloud-chip--3 .cloud-shape path {
@@ -575,7 +575,7 @@ textarea {
 
 .cloud-chip--4 {
   color: #6b3618;
-  transform: translate3d(225px, 215px, 0);
+  transform: translate3d(225px, 48px, 0);
 }
 
 .cloud-chip--4 .cloud-shape path {
@@ -1906,22 +1906,21 @@ textarea {
   color: var(--ink-soft);
 }
 
-/* Botón flotante de WhatsApp discreto */
+/* Botón flotante de WhatsApp discreto (solo ícono) */
 .wa-float {
   position: fixed;
   right: 18px;
   bottom: 18px;
   z-index: 90;
+  width: 52px;
+  height: 52px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 16px;
-  border-radius: var(--radius-pill);
+  justify-content: center;
+  border-radius: 50%;
   background: var(--green-wa);
   color: #ffffff;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.88rem;
   text-decoration: none;
   box-shadow: 0 8px 22px rgba(23, 120, 66, 0.28);
   transition: transform 0.18s ease, background-color 0.18s ease;
@@ -1933,8 +1932,8 @@ textarea {
 }
 
 .wa-float svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 

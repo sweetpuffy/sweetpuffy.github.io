@@ -528,17 +528,17 @@
     if (chips.length === 0) return;
 
     const velocities = [
-      { vx: 32, vy: 21 },
-      { vx: -28, vy: 25 },
-      { vx: 24, vy: -27 },
-      { vx: -34, vy: -19 },
+      { vx: 34, vy: 12 },
+      { vx: -30, vy: 14 },
+      { vx: 26, vy: -13 },
+      { vx: -36, vy: -11 },
     ];
 
     const startFactors = [
-      { fx: 0.04, fy: 0.06 },
-      { fx: 0.56, fy: 0.14 },
-      { fx: 0.08, fy: 0.72 },
-      { fx: 0.62, fy: 0.74 },
+      { fx: 0.08, fy: 0.1 },
+      { fx: 0.62, fy: 0.28 },
+      { fx: 0.28, fy: 0.72 },
+      { fx: 0.88, fy: 0.8 },
     ];
 
     const clouds = chips.map(function (el, idx) {
@@ -569,20 +569,29 @@
       return item;
     });
 
+    function getBounds(c, stageW, stageH) {
+      const halfW = c.el.offsetWidth / 2;
+      return {
+        minX: -halfW,
+        maxX: stageW - halfW,
+        minY: 0,
+        maxY: Math.max(0, stageH * 0.3 - c.el.offsetHeight),
+      };
+    }
+
     function placeClouds(resetPositions) {
       const stageW = stage.clientWidth;
       const stageH = stage.clientHeight;
       clouds.forEach(function (c) {
-        const maxX = Math.max(0, stageW - c.el.offsetWidth);
-        const maxY = Math.max(0, stageH - c.el.offsetHeight);
+        const b = getBounds(c, stageW, stageH);
         if (resetPositions) {
-          c.x = maxX * c.fx;
-          c.y = maxY * c.fy;
+          c.x = b.minX + (b.maxX - b.minX) * c.fx;
+          c.y = b.minY + (b.maxY - b.minY) * c.fy;
         } else {
-          if (c.x < 0) c.x = 0;
-          if (c.x > maxX) c.x = maxX;
-          if (c.y < 0) c.y = 0;
-          if (c.y > maxY) c.y = maxY;
+          if (c.x < b.minX) c.x = b.minX;
+          if (c.x > b.maxX) c.x = b.maxX;
+          if (c.y < b.minY) c.y = b.minY;
+          if (c.y > b.maxY) c.y = b.maxY;
         }
         c.el.style.transform =
           'translate3d(' + c.x.toFixed(1) + 'px, ' + c.y.toFixed(1) + 'px, 0)';
@@ -609,25 +618,24 @@
 
       clouds.forEach(function (c) {
         if (c.paused) return;
-        const maxX = Math.max(0, stageW - c.el.offsetWidth);
-        const maxY = Math.max(0, stageH - c.el.offsetHeight);
+        const b = getBounds(c, stageW, stageH);
 
         c.x += c.vx * dt;
         c.y += c.vy * dt;
 
-        if (c.x <= 0) {
-          c.x = 0;
+        if (c.x <= b.minX) {
+          c.x = b.minX;
           c.vx = Math.abs(c.vx);
-        } else if (c.x >= maxX) {
-          c.x = maxX;
+        } else if (c.x >= b.maxX) {
+          c.x = b.maxX;
           c.vx = -Math.abs(c.vx);
         }
 
-        if (c.y <= 0) {
-          c.y = 0;
+        if (c.y <= b.minY) {
+          c.y = b.minY;
           c.vy = Math.abs(c.vy);
-        } else if (c.y >= maxY) {
-          c.y = maxY;
+        } else if (c.y >= b.maxY) {
+          c.y = b.maxY;
           c.vy = -Math.abs(c.vy);
         }
 
