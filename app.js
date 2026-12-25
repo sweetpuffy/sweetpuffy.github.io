@@ -528,9 +528,9 @@
     if (chips.length === 0) return;
 
     const velocities = [
-      { vx: 34, vy: 12 },
-      { vx: -30, vy: 14 },
-      { vx: 26, vy: -13 },
+      { vx: 27, vy: 10 },
+      { vx: -20, vy: 9 },
+      { vx: 13, vy: -6 },
       { vx: -36, vy: -11 },
     ];
 
@@ -571,10 +571,11 @@
 
     function getBounds(c, stageW, stageH) {
       const halfW = c.el.offsetWidth / 2;
+      const halfH = c.el.offsetHeight / 2;
       return {
         minX: -halfW,
         maxX: stageW - halfW,
-        minY: 0,
+        minY: -halfH,
         maxY: Math.max(0, stageH * 0.3 - c.el.offsetHeight),
       };
     }
