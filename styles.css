@@ -455,79 +455,16 @@ textarea {
   margin-bottom: 0;
 }
 
-/* Chips en forma de nube suave alrededor de la imagen principal */
-.hero-pills {
-  list-style: none;
-  padding: 0;
-  margin: 26px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 22px 14px;
-}
-
-.cloud-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
-  filter: drop-shadow(0 5px 12px rgba(43, 34, 48, 0.09)) drop-shadow(0 0 1px rgba(43, 34, 48, 0.09));
-  z-index: 2;
-}
-
-.cloud-chip::before,
-.cloud-chip::after {
-  content: '';
-  position: absolute;
-  background: #ffffff;
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.cloud-chip::before {
-  width: 30px;
-  height: 30px;
-  top: -11px;
-  left: 16%;
-}
-
-.cloud-chip::after {
-  width: 24px;
-  height: 24px;
-  top: -8px;
-  right: 19%;
-}
-
-.hero-ig-link {
-  text-decoration: none;
-  color: var(--pink-dark);
-  font-weight: 700;
-  transition: color 0.18s ease;
-}
-
-.hero-ig-link:hover {
-  color: var(--purple-dark);
-}
-
+/* Nubes pastel flotando y rebotando dentro de la imagen principal */
 .hero-media {
   position: relative;
   width: 100%;
-  max-width: 380px;
-  margin: 10px auto 6px;
+  max-width: 440px;
+  margin: 12px auto 8px;
 }
 
 .hero-frame {
   position: relative;
-  z-index: 1;
   background: var(--surface);
   padding: 8px;
   border-radius: var(--radius-md);
@@ -535,75 +472,126 @@ textarea {
   box-shadow: var(--shadow-sm);
 }
 
-.hero-frame img {
+.hero-stage {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f3eff2;
+}
+
+.hero-stage img {
+  width: 100%;
+  height: 100%;
+  display: block;
   object-fit: cover;
   object-position: center;
-  border-radius: 14px;
 }
 
-@media (min-width: 680px) {
-  .hero-media {
-    margin: 22px auto 16px;
-  }
-
-  .hero-pills {
-    margin: 0;
-    display: block;
-  }
-
-  .cloud-chip {
-    position: absolute;
-  }
-
-  .cloud-chip--1 {
-    top: 10px;
-    left: -124px;
-  }
-
-  .cloud-chip--2 {
-    top: 48px;
-    right: -136px;
-  }
-
-  .cloud-chip--3 {
-    bottom: 34px;
-    left: -134px;
-  }
-
-  .cloud-chip--4 {
-    bottom: 12px;
-    right: -86px;
-  }
+.hero-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 680px) {
-  .cloud-chip--1 {
-    animation: cloudDrift 5.2s ease-in-out infinite;
-  }
+.cloud-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 26px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: auto;
+  will-change: transform;
+  filter: drop-shadow(0 4px 10px rgba(43, 34, 48, 0.14));
+  z-index: 2;
+}
 
-  .cloud-chip--2 {
-    animation: cloudDrift 6s ease-in-out infinite 0.7s;
-  }
+.cloud-chip:hover,
+.cloud-chip:focus-within {
+  z-index: 5;
+}
 
-  .cloud-chip--3 {
-    animation: cloudDrift 5.6s ease-in-out infinite 1.3s;
-  }
+.cloud-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
 
-  .cloud-chip--4 {
-    animation: cloudDrift 5s ease-in-out infinite 0.4s;
-  }
+.cloud-shape path {
+  fill-opacity: 0.92;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
 
-  @keyframes cloudDrift {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
-  }
+.cloud-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4 colores pasteles distintos */
+.cloud-chip--1 {
+  color: #6e2144;
+  transform: translate3d(14px, 14px, 0);
+}
+
+.cloud-chip--1 .cloud-shape path {
+  fill: #ffe0ee;
+  stroke: #ee97bb;
+}
+
+.cloud-chip--2 {
+  color: #482864;
+  transform: translate3d(195px, 24px, 0);
+}
+
+.cloud-chip--2 .cloud-shape path {
+  fill: #ece0fc;
+  stroke: #b995e3;
+}
+
+.cloud-chip--3 {
+  color: #1e467a;
+  transform: translate3d(20px, 210px, 0);
+}
+
+.cloud-chip--3 .cloud-shape path {
+  fill: #daf0ff;
+  stroke: #86c0ee;
+}
+
+.cloud-chip--4 {
+  color: #6b3618;
+  transform: translate3d(225px, 215px, 0);
+}
+
+.cloud-chip--4 .cloud-shape path {
+  fill: #ffebd6;
+  stroke: #ebad7d;
+}
+
+.hero-ig-link {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 800;
+  transition: opacity 0.18s ease;
+}
+
+.hero-ig-link:hover {
+  opacity: 0.78;
 }
 
 /* Franja de diferenciales minimalista (sin cajas pesadas) */
@@ -1974,7 +1962,12 @@ textarea {
   }
 
   .hero-media {
-    max-width: 300px;
+    max-width: 340px;
+  }
+
+  .cloud-chip {
+    padding: 12px 19px;
+    font-size: 0.66rem;
   }
 
   .wa-float {
