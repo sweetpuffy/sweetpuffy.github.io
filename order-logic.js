@@ -189,12 +189,12 @@
       return '';
     }
     if (count === 1) {
-      return 'Con 1 caja de 320 g recibís 1 sabor surtido (o nuestra versión favorita doble sabor según lote).';
+      return 'Con 1 caja para compartir recibís 1 sabor surtido (o nuestra versión favorita doble sabor según lote).';
     }
     return (
       'Con ' +
       count +
-      ' cajas de 320 g podés tener hasta ' +
+      ' cajas para compartir podés tener hasta ' +
       count +
       ' sabores diferentes (mínimo 1 sabor por caja, ¡muchas veces en doble sabor!).'
     );
@@ -241,12 +241,12 @@
     const items = [];
     if (state.bags80 > 0) {
       items.push(
-        state.bags80 + ' ' + (state.bags80 === 1 ? 'bolsita de 80 g' : 'bolsitas de 80 g')
+        state.bags80 + ' ' + (state.bags80 === 1 ? 'bolsita individual' : 'bolsitas individuales')
       );
     }
     if (state.boxes320 > 0) {
       items.push(
-        state.boxes320 + ' ' + (state.boxes320 === 1 ? 'caja de 320 g' : 'cajas de 320 g')
+        state.boxes320 + ' ' + (state.boxes320 === 1 ? 'caja para compartir' : 'cajas para compartir')
       );
     }
 
@@ -259,7 +259,7 @@
         );
       }
     } else {
-      lines.push('• Consulta general de precios y disponibilidad (bolsitas 80 g y cajas 320 g)');
+      lines.push('• Consulta general de precios y disponibilidad (bolsitas individuales y cajas para compartir)');
     }
 
     if (state.includeCard) {

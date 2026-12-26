@@ -3,7 +3,7 @@
 Landing page estática de **Sweet Puffy** (malvaviscos artesanales en Santa Clara del Mar), sin dependencias externas ni paso de compilación.
 
 ## Incluye
-- Presentaciones de bolsitas de **80 g** y cajas de **320 g** (precios a consultar por WhatsApp).
+- Presentaciones de **bolsitas individuales** y **cajas para compartir** (precios a consultar por WhatsApp).
 - Sabores frutales surtidos, destaque de **doble sabor en cada malvavisco** y regla de combinación por caja.
 - Galería de fotos reales con visor ampliado (`<dialog>`).
 - Diseñador interactivo de tarjetitas personalizadas (Aniversarios, Mesa dulce, Agradecimiento y Baby Shower).

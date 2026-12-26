@@ -81,11 +81,11 @@ test('sanitizeText limpia caracteres de control, espacios extra y respeta maxLen
 test('getBoxFlavorHint devuelve mensajes claros para 0, 1, 2 y 3 cajas', () => {
   assert.equal(logic.getBoxFlavorHint(0), '');
   assert.equal(logic.getBoxFlavorHint(-2), '');
-  assert.match(logic.getBoxFlavorHint(1), /1 caja de 320 g/i);
+  assert.match(logic.getBoxFlavorHint(1), /1 caja para compartir/i);
   assert.match(logic.getBoxFlavorHint(1), /doble sabor/i);
-  assert.match(logic.getBoxFlavorHint(2), /2 cajas de 320 g/i);
+  assert.match(logic.getBoxFlavorHint(2), /2 cajas para compartir/i);
   assert.match(logic.getBoxFlavorHint(2), /hasta 2 sabores diferentes/i);
-  assert.match(logic.getBoxFlavorHint(3), /3 cajas de 320 g/i);
+  assert.match(logic.getBoxFlavorHint(3), /3 cajas para compartir/i);
   assert.match(logic.getBoxFlavorHint(3), /hasta 3 sabores diferentes/i);
   assert.match(logic.getBoxFlavorHint(3), /mínimo 1 sabor por caja/i);
 });
@@ -95,6 +95,8 @@ test('buildWhatsAppMessage genera consulta general cuando no hay cantidades', ()
   assert.match(msg, /Sweet Puffy/);
   assert.match(msg, /Por menor \(Santa Clara del Mar\)/);
   assert.match(msg, /Consulta general de precios y disponibilidad/);
+  assert.match(msg, /bolsitas individuales y cajas para compartir/i);
+  assert.doesNotMatch(msg, /80\s*g|320\s*g/i);
   assert.doesNotMatch(msg, /Tarjetita personalizada/);
 });
 
@@ -107,7 +109,8 @@ test('buildWhatsAppMessage soporta modalidad mayorista y combinación de cajas',
     notes: 'Envío a Rosario',
   });
   assert.match(msg, /Por mayor \(Envío a todo el país\)/);
-  assert.match(msg, /10 bolsitas de 80 g \+ 3 cajas de 320 g/);
+  assert.match(msg, /10 bolsitas individuales \+ 3 cajas para compartir/);
+  assert.doesNotMatch(msg, /80\s*g|320\s*g/i);
   assert.match(msg, /doble sabor/);
   assert.match(msg, /Hasta 3 sabores distintos/);
   assert.match(msg, /Nombre: Camila/);
@@ -116,7 +119,7 @@ test('buildWhatsAppMessage soporta modalidad mayorista y combinación de cajas',
 
 test('buildWhatsAppMessage singulariza correctamente 1 bolsita y 1 caja', () => {
   const msg = logic.buildWhatsAppMessage({ bags80: 1, boxes320: 1 });
-  assert.match(msg, /1 bolsita de 80 g \+ 1 caja de 320 g/);
+  assert.match(msg, /1 bolsita individual \+ 1 caja para compartir/);
   assert.doesNotMatch(msg, /Hasta 1 sabores/);
 });
 
