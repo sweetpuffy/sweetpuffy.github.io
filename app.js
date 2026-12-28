@@ -527,21 +527,21 @@
     const chips = Array.from(stage.querySelectorAll('.cloud-chip'));
     if (chips.length === 0) return;
 
-    // Mitad de la velocidad anterior (4 velocidades distintas)
+    // Velocidades muy suaves y distintas (mitad de la anterior)
     const velocities = [
-      { vx: 13.5, vy: 5 },
-      { vx: -10, vy: 4.5 },
-      { vx: 6.5, vy: -3 },
-      { vx: -18, vy: -5.5 },
+      { vx: 6.5, vy: 2.5 },
+      { vx: -5, vy: 2.2 },
+      { vx: 3.2, vy: -1.5 },
+      { vx: -8.5, vy: -2.8 },
     ];
 
-    // Posiciones ancladas en zigzag (1 y 3 arriba, 2 y 4 abajo en la misma línea)
-    // Rango corto en px (~2.5–3 mm alrededor de cada punto)
+    // Posiciones ancladas en zigzag (1 y 3 arriba, 2 y 4 abajo más cerca)
+    // Rango mínimo en px (~1–1.5 mm alrededor de cada punto)
     const layout = [
-      { fx: 0.14, fy: 0.04, rx: 10, ry: 8 },  // idx 0 -> pos 1: arriba izquierda (Textura súper aireada)
-      { fx: 0.36, fy: 0.78, rx: 11, ry: 8 },  // idx 1 -> pos 2: abajo centro-izq (Sabores frutales surtidos)
-      { fx: 0.86, fy: 0.78, rx: 10, ry: 8 },  // idx 2 -> pos 4: abajo derecha (Mayorista a todo el país)
-      { fx: 0.64, fy: 0.04, rx: 11, ry: 8 },  // idx 3 -> pos 3: arriba centro-der (Sabor múltiple)
+      { fx: 0.14, fy: 0.04, rx: 5, ry: 4 },  // idx 0 -> pos 1: arriba izquierda (Textura súper aireada)
+      { fx: 0.36, fy: 0.56, rx: 5, ry: 4 },  // idx 1 -> pos 2: abajo centro-izq (Sabores frutales surtidos)
+      { fx: 0.86, fy: 0.56, rx: 5, ry: 4 },  // idx 2 -> pos 4: abajo derecha (Mayorista a todo el país)
+      { fx: 0.64, fy: 0.04, rx: 5, ry: 4 },  // idx 3 -> pos 3: arriba centro-der (Sabor múltiple)
     ];
 
     const clouds = chips.map(function (el, idx) {
