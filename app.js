@@ -535,13 +535,13 @@
       { vx: -18, vy: -5.5 },
     ];
 
-    // Posiciones ancladas: izq. arriba, dos al medio, der. arriba
+    // Posiciones ancladas en zigzag (1 y 3 arriba, 2 y 4 abajo en la misma línea)
     // Rango corto en px (~2.5–3 mm alrededor de cada punto)
     const layout = [
-      { fx: 0.14, fy: 0.04, rx: 10, ry: 8 },  // 1: izquierda arriba
-      { fx: 0.36, fy: 0.62, rx: 11, ry: 8 },  // 2: medio (izquierda)
-      { fx: 0.86, fy: 0.06, rx: 10, ry: 8 },  // 3: derecha arriba
-      { fx: 0.64, fy: 0.92, rx: 11, ry: 8 },  // 4: medio (derecha)
+      { fx: 0.14, fy: 0.04, rx: 10, ry: 8 },  // idx 0 -> pos 1: arriba izquierda (Textura súper aireada)
+      { fx: 0.36, fy: 0.78, rx: 11, ry: 8 },  // idx 1 -> pos 2: abajo centro-izq (Sabores frutales surtidos)
+      { fx: 0.86, fy: 0.78, rx: 10, ry: 8 },  // idx 2 -> pos 4: abajo derecha (Mayorista a todo el país)
+      { fx: 0.64, fy: 0.04, rx: 11, ry: 8 },  // idx 3 -> pos 3: arriba centro-der (Sabor múltiple)
     ];
 
     const clouds = chips.map(function (el, idx) {
