@@ -544,13 +544,13 @@ textarea {
 
 /* 4 colores pasteles distintos */
 .cloud-chip--1 {
-  color: #6e2144;
+  color: #4f4029;
   transform: translate3d(14px, 14px, 0);
 }
 
 .cloud-chip--1 .cloud-shape path {
-  fill: #ffe0ee;
-  stroke: #ee97bb;
+  fill: #f6efe0;
+  stroke: #cfc09f;
 }
 
 .cloud-chip--2 {
