@@ -520,38 +520,45 @@
     });
   }
 
-  // Nubes pastel flotando, traslapándose y rebotando dentro de la foto principal
+  // Nubes pastel flotando suavemente unos milímetros alrededor de su posición anclada
   function initHeroClouds() {
     const stage = document.getElementById('hero-stage');
     if (!stage) return;
     const chips = Array.from(stage.querySelectorAll('.cloud-chip'));
     if (chips.length === 0) return;
 
+    // Mitad de la velocidad anterior (4 velocidades distintas)
     const velocities = [
-      { vx: 27, vy: 10 },
-      { vx: -20, vy: 9 },
-      { vx: 13, vy: -6 },
-      { vx: -36, vy: -11 },
+      { vx: 13.5, vy: 5 },
+      { vx: -10, vy: 4.5 },
+      { vx: 6.5, vy: -3 },
+      { vx: -18, vy: -5.5 },
     ];
 
-    const startFactors = [
-      { fx: 0.08, fy: 0.1 },
-      { fx: 0.62, fy: 0.28 },
-      { fx: 0.28, fy: 0.72 },
-      { fx: 0.88, fy: 0.8 },
+    // Posiciones ancladas: izq. arriba, dos al medio, der. arriba
+    // Rango corto en px (~2.5–3 mm alrededor de cada punto)
+    const layout = [
+      { fx: 0.14, fy: 0.04, rx: 10, ry: 8 },  // 1: izquierda arriba
+      { fx: 0.36, fy: 0.62, rx: 11, ry: 8 },  // 2: medio (izquierda)
+      { fx: 0.86, fy: 0.06, rx: 10, ry: 8 },  // 3: derecha arriba
+      { fx: 0.64, fy: 0.92, rx: 11, ry: 8 },  // 4: medio (derecha)
     ];
 
     const clouds = chips.map(function (el, idx) {
       const vel = velocities[idx % velocities.length];
-      const sf = startFactors[idx % startFactors.length];
+      const cfg = layout[idx % layout.length];
       const item = {
         el: el,
         x: 0,
         y: 0,
+        ax: 0,
+        ay: 0,
+        rx: cfg.rx,
+        ry: cfg.ry,
+        fx: cfg.fx,
+        fy: cfg.fy,
         vx: vel.vx,
         vy: vel.vy,
-        fx: sf.fx,
-        fy: sf.fy,
         paused: false,
       };
       el.addEventListener('mouseenter', function () {
@@ -569,7 +576,7 @@
       return item;
     });
 
-    function getBounds(c, stageW, stageH) {
+    function getGlobalBounds(c, stageW, stageH) {
       const halfW = c.el.offsetWidth / 2;
       const halfH = c.el.offsetHeight / 2;
       return {
@@ -580,14 +587,28 @@
       };
     }
 
+    function getLocalBounds(c, stageW, stageH) {
+      const g = getGlobalBounds(c, stageW, stageH);
+      return {
+        minX: Math.max(g.minX, c.ax - c.rx),
+        maxX: Math.min(g.maxX, c.ax + c.rx),
+        minY: Math.max(g.minY, c.ay - c.ry),
+        maxY: Math.min(g.maxY, c.ay + c.ry),
+      };
+    }
+
     function placeClouds(resetPositions) {
       const stageW = stage.clientWidth;
       const stageH = stage.clientHeight;
       clouds.forEach(function (c) {
-        const b = getBounds(c, stageW, stageH);
+        const g = getGlobalBounds(c, stageW, stageH);
+        // Centro de cada nube anclado en fx/fy dentro del rango permitido
+        c.ax = Math.max(g.minX, Math.min(g.maxX, stageW * c.fx - c.el.offsetWidth / 2));
+        c.ay = Math.max(g.minY, Math.min(g.maxY, g.minY + (g.maxY - g.minY) * c.fy));
+        const b = getLocalBounds(c, stageW, stageH);
         if (resetPositions) {
-          c.x = b.minX + (b.maxX - b.minX) * c.fx;
-          c.y = b.minY + (b.maxY - b.minY) * c.fy;
+          c.x = c.ax;
+          c.y = c.ay;
         } else {
           if (c.x < b.minX) c.x = b.minX;
           if (c.x > b.maxX) c.x = b.maxX;
@@ -619,7 +640,7 @@
 
       clouds.forEach(function (c) {
         if (c.paused) return;
-        const b = getBounds(c, stageW, stageH);
+        const b = getLocalBounds(c, stageW, stageH);
 
         c.x += c.vx * dt;
         c.y += c.vy * dt;
