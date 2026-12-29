@@ -1,6 +1,6 @@
 /* Sweet Puffy — Bombón de Nube · Estilo minimalista y neutro */
 :root {
-  --bg: #f8f7f5;
+  --bg: #fdfbf9;
   --bg-alt: #ffffff;
   --surface: #ffffff;
   --surface-subtle: #f3f1ef;
@@ -129,10 +129,16 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(248, 247, 245, 0.9);
+  background: rgba(253, 251, 249, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(232, 227, 230, 0.72);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(253, 251, 249, 0.94);
+  border-bottom-color: var(--border);
 }
 
 .header-inner {
@@ -146,14 +152,14 @@ textarea {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .brand-cloud {
-  width: 36px;
-  height: 30px;
+  width: 34px;
+  height: 28px;
   flex-shrink: 0;
 }
 
@@ -161,11 +167,26 @@ textarea {
   display: flex;
   flex-direction: column;
   line-height: 1.08;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, max-width 0.34s ease;
+}
+
+.site-header.is-scrolled .brand-text,
+.site-footer .brand-text {
+  opacity: 1;
+  max-width: 220px;
+  transform: translateX(0);
+  pointer-events: auto;
 }
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--pink-dark);
   letter-spacing: -0.01em;
@@ -176,7 +197,7 @@ textarea {
 }
 
 .brand-sub {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -190,15 +211,20 @@ textarea {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  color: var(--ink);
+  color: #4a3347;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-toggle:hover {
+  background: rgba(74, 51, 71, 0.06);
 }
 
 .nav-toggle svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .site-nav {
@@ -388,7 +414,7 @@ textarea {
 
 /* Hero centrado y minimalista */
 .hero {
-  padding: 58px 0 46px;
+  padding: 50px 0 42px;
   background: var(--bg);
 }
 
@@ -397,7 +423,7 @@ textarea {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 32px;
+  gap: 26px;
   max-width: 720px;
   margin-inline: auto;
 }
@@ -408,12 +434,22 @@ textarea {
   align-items: center;
 }
 
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.85rem, 6.6vw, 4.75rem);
   font-weight: 700;
   line-height: 1.02;
-  margin: 0 0 8px;
+  margin: 0 0 14px;
   letter-spacing: -0.025em;
 }
 
@@ -426,49 +462,77 @@ textarea {
 }
 
 .hero-ribbon {
-  font-family: var(--font-body);
-  font-size: clamp(0.76rem, 1.5vw, 0.88rem);
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 18px;
+  display: none;
 }
 
 .hero-lead {
-  margin: 0 0 26px;
-  font-size: 1.03rem;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
   color: var(--ink-muted);
-  max-width: 52ch;
-}
-
-.hero-lead strong {
-  color: var(--ink);
-  font-weight: 700;
+  max-width: 46ch;
+  text-wrap: balance;
 }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: center;
   gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 2px;
   margin-bottom: 0;
 }
 
-/* Nubes pastel flotando y rebotando dentro de la imagen principal */
+.hero-btn-primary {
+  width: 100%;
+  min-height: 48px;
+  background: #e85a8f;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(232, 90, 143, 0.26);
+}
+
+.hero-btn-primary:hover {
+  background: #d8477e;
+  box-shadow: 0 12px 26px rgba(216, 71, 126, 0.3);
+}
+
+.hero-btn-secondary {
+  width: 100%;
+  min-height: 46px;
+  background: #f9eef3;
+  color: #4a3347;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.hero-btn-secondary:hover {
+  background: #f2e1ea;
+  border-color: transparent;
+  color: #4a3347;
+}
+
+.hero-btn-secondary .btn-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Chips porcelana translúcidos sobre la imagen principal */
 .hero-media {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  margin: 12px auto 8px;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .hero-frame {
   position: relative;
-  background: var(--surface);
-  padding: 8px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  background: transparent;
+  padding: 0;
+  border-radius: 26px;
+  border: 0;
   box-shadow: var(--shadow-sm);
 }
 
@@ -476,8 +540,9 @@ textarea {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-radius: 26px;
   background: #f3eff2;
+  overflow: hidden;
 }
 
 .hero-stage img {
@@ -486,7 +551,7 @@ textarea {
   display: block;
   object-fit: cover;
   object-position: center;
-  border-radius: 14px;
+  border-radius: 26px;
 }
 
 .hero-pills {
@@ -500,19 +565,25 @@ textarea {
 
 .cloud-chip {
   position: absolute;
-  top: 0;
-  left: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 26px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  line-height: 1.1;
+  gap: 7px;
+  padding: 7px 13px 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #4a3347;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
   white-space: nowrap;
   pointer-events: auto;
   will-change: transform;
-  filter: drop-shadow(0 4px 10px rgba(43, 34, 48, 0.14));
+  box-shadow: 0 6px 18px rgba(74, 51, 71, 0.11);
   z-index: 2;
 }
 
@@ -521,20 +592,11 @@ textarea {
   z-index: 5;
 }
 
-.cloud-shape {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cloud-shape path {
-  fill-opacity: 0.92;
-  stroke-width: 2.6;
-  stroke-linejoin: round;
+.cloud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .cloud-label {
@@ -542,45 +604,41 @@ textarea {
   z-index: 1;
 }
 
-/* 4 colores pasteles distintos */
+/* Micro-punto pastel único por chip */
 .cloud-chip--1 {
-  color: #4f4029;
-  transform: translate3d(14px, 14px, 0);
+  top: 12px;
+  left: 12px;
 }
 
-.cloud-chip--1 .cloud-shape path {
-  fill: #f6efe0;
-  stroke: #cfc09f;
+.cloud-chip--1 .cloud-dot {
+  background: #f0b88f;
 }
 
 .cloud-chip--2 {
-  color: #482864;
-  transform: translate3d(195px, 24px, 0);
+  top: 12px;
+  right: 12px;
 }
 
-.cloud-chip--2 .cloud-shape path {
-  fill: #ece0fc;
-  stroke: #b995e3;
+.cloud-chip--2 .cloud-dot {
+  background: #c2a0e6;
 }
 
 .cloud-chip--3 {
-  color: #1e467a;
-  transform: translate3d(20px, 42px, 0);
+  bottom: 12px;
+  left: 12px;
 }
 
-.cloud-chip--3 .cloud-shape path {
-  fill: #daf0ff;
-  stroke: #86c0ee;
+.cloud-chip--3 .cloud-dot {
+  background: #8cc6f2;
 }
 
 .cloud-chip--4 {
-  color: #6b3618;
-  transform: translate3d(225px, 48px, 0);
+  bottom: 12px;
+  right: 12px;
 }
 
-.cloud-chip--4 .cloud-shape path {
-  fill: #ffebd6;
-  stroke: #ebad7d;
+.cloud-chip--4 .cloud-dot {
+  background: #ee8eb5;
 }
 
 .hero-ig-link {
@@ -594,17 +652,17 @@ textarea {
   opacity: 0.78;
 }
 
-/* Franja de diferenciales minimalista (sin cajas pesadas) */
+/* Franja de diferenciales minimalista (2x2 compacto en mobile) */
 .highlights {
-  padding: 18px 0 48px;
+  padding: 6px 0 42px;
   background: var(--bg);
 }
 
 .highlights-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px 28px;
-  padding: 26px 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 14px;
+  padding: 22px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -614,7 +672,7 @@ textarea {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .highlight-icon {
@@ -622,22 +680,24 @@ textarea {
   align-items: center;
   justify-content: center;
   color: var(--pink);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .highlight-card h3 {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.25;
   margin: 0 0 2px;
   color: var(--ink);
 }
 
 .highlight-card p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--ink-muted);
-  max-width: 28ch;
+  max-width: 24ch;
 }
 
 /* Presentaciones (2 tarjetas limpias + foto chica centrada) */
@@ -1906,34 +1966,36 @@ textarea {
   color: var(--ink-soft);
 }
 
-/* Botón flotante de WhatsApp discreto (solo ícono) */
+/* Botón flotante de WhatsApp integrado (aro pastel y sombra suave) */
 .wa-float {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 16px;
+  bottom: 16px;
   z-index: 90;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  border: 2px solid #fdfbf9;
   background: var(--green-wa);
   color: #ffffff;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(23, 120, 66, 0.28);
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  box-shadow: 0 6px 16px rgba(31, 157, 87, 0.2);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .wa-float:hover {
   background: var(--green-wa-dark);
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(23, 120, 66, 0.24);
 }
 
 .wa-float svg {
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   flex-shrink: 0;
 }
 
@@ -1952,25 +2014,79 @@ textarea {
 
 /* Breakpoints */
 @media (max-width: 719px) {
+  :root {
+    --header-h: 56px;
+  }
+
+  .container {
+    width: min(100% - 32px, var(--container));
+  }
+
   .section {
-    padding-block: 56px;
+    padding-block: 52px;
   }
 
   .hero {
-    padding: 40px 0 32px;
+    padding: 20px 0 28px;
+  }
+
+  .hero-grid {
+    gap: 20px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    margin-bottom: 10px;
   }
 
   .hero-media {
-    max-width: 340px;
+    max-width: none;
+    width: 100%;
+    margin: 0;
   }
 
-  .cloud-chip {
-    padding: 12px 19px;
-    font-size: 0.66rem;
+  .hero-frame {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 26px;
+    box-shadow: 0 10px 28px rgba(74, 51, 71, 0.08);
   }
 
-  .wa-float {
-    padding: 12px;
+  .hero-stage {
+    aspect-ratio: 4 / 4.2;
+    border-radius: 26px;
+  }
+
+  .hero-stage img {
+    border-radius: 26px;
+  }
+
+  /* Solo las 2 nubes sensoriales en diagonal dentro de la zona segura */
+  .cloud-chip--2,
+  .cloud-chip--3 {
+    display: none;
+  }
+
+  .cloud-chip--1 {
+    top: 12px;
+    left: 12px;
+    bottom: auto;
+    right: auto;
+  }
+
+  .cloud-chip--4 {
+    bottom: 12px;
+    right: 12px;
+    top: auto;
+    left: auto;
+  }
+
+  .hero-actions {
+    max-width: none;
   }
 
   .wa-float-label {
@@ -1979,6 +2095,38 @@ textarea {
 }
 
 @media (min-width: 720px) {
+  .hero-actions {
+    flex-direction: row;
+    width: auto;
+    max-width: none;
+    gap: 12px;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: auto;
+    padding-inline: 24px;
+  }
+
+  .highlights {
+    padding: 18px 0 48px;
+  }
+
+  .highlights-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 28px;
+    padding: 26px 0;
+  }
+
+  .highlight-card h3 {
+    font-size: 0.98rem;
+  }
+
+  .highlight-card p {
+    font-size: 0.85rem;
+    max-width: 28ch;
+  }
+
   .presentaciones-cards {
     grid-template-columns: 1fr 1fr;
   }

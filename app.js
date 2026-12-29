@@ -520,159 +520,150 @@
     });
   }
 
-  // Nubes pastel flotando suavemente unos milímetros alrededor de su posición anclada
+  // Revelar el nombre de marca en el header cuando el H1 del hero queda tapado al scrollear
+  function initHeaderBrandReveal() {
+    const header = document.getElementById('site-header') || document.querySelector('.site-header');
+    const heroTitle = document.getElementById('hero-title') || document.querySelector('.hero-title');
+    if (!header || !heroTitle) return;
+
+    const brandText = header.querySelector('.brand-text');
+    let ticking = false;
+
+    function updateHeader() {
+      ticking = false;
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const titleRect = heroTitle.getBoundingClientRect();
+      // Mostrar cuando el título principal ya salió por debajo del borde inferior del header
+      const isCovered = titleRect.bottom <= headerBottom + 8;
+      header.classList.toggle('is-scrolled', isCovered);
+      if (brandText) {
+        brandText.setAttribute('aria-hidden', String(!isCovered));
+      }
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateHeader);
+      }
+    }
+
+    updateHeader();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+  }
+
+  // Nubes porcelana dentro de la imagen principal: fijas en diagonal en mobile, flotantes sutiles en desktop
   function initHeroClouds() {
     const stage = document.getElementById('hero-stage');
     if (!stage) return;
     const chips = Array.from(stage.querySelectorAll('.cloud-chip'));
     if (chips.length === 0) return;
 
-    // Velocidades muy suaves y distintas (mitad de la anterior)
-    const velocities = [
-      { vx: 6.5, vy: 2.5 },
-      { vx: -5, vy: 2.2 },
-      { vx: 3.2, vy: -1.5 },
-      { vx: -8.5, vy: -2.8 },
-    ];
-
-    // Posiciones ancladas en zigzag (1 y 3 arriba, 2 y 4 abajo más cerca)
-    // Rango mínimo en px (~1–1.5 mm alrededor de cada punto)
-    const layout = [
-      { fx: 0.14, fy: 0.04, rx: 5, ry: 4 },  // idx 0 -> pos 1: arriba izquierda (Textura súper aireada)
-      { fx: 0.36, fy: 0.56, rx: 5, ry: 4 },  // idx 1 -> pos 2: abajo centro-izq (Sabores frutales surtidos)
-      { fx: 0.86, fy: 0.56, rx: 5, ry: 4 },  // idx 2 -> pos 4: abajo derecha (Mayorista a todo el país)
-      { fx: 0.64, fy: 0.04, rx: 5, ry: 4 },  // idx 3 -> pos 3: arriba centro-der (Sabor múltiple)
-    ];
-
-    const clouds = chips.map(function (el, idx) {
-      const vel = velocities[idx % velocities.length];
-      const cfg = layout[idx % layout.length];
-      const item = {
-        el: el,
-        x: 0,
-        y: 0,
-        ax: 0,
-        ay: 0,
-        rx: cfg.rx,
-        ry: cfg.ry,
-        fx: cfg.fx,
-        fy: cfg.fy,
-        vx: vel.vx,
-        vy: vel.vy,
-        paused: false,
-      };
-      el.addEventListener('mouseenter', function () {
-        item.paused = true;
-      });
-      el.addEventListener('mouseleave', function () {
-        item.paused = false;
-      });
-      el.addEventListener('focusin', function () {
-        item.paused = true;
-      });
-      el.addEventListener('focusout', function () {
-        item.paused = false;
-      });
-      return item;
-    });
-
-    function getGlobalBounds(c, stageW, stageH) {
-      const halfW = c.el.offsetWidth / 2;
-      const halfH = c.el.offsetHeight / 2;
-      return {
-        minX: -halfW,
-        maxX: stageW - halfW,
-        minY: -halfH,
-        maxY: Math.max(0, stageH * 0.3 - c.el.offsetHeight),
-      };
-    }
-
-    function getLocalBounds(c, stageW, stageH) {
-      const g = getGlobalBounds(c, stageW, stageH);
-      return {
-        minX: Math.max(g.minX, c.ax - c.rx),
-        maxX: Math.min(g.maxX, c.ax + c.rx),
-        minY: Math.max(g.minY, c.ay - c.ry),
-        maxY: Math.min(g.maxY, c.ay + c.ry),
-      };
-    }
-
-    function placeClouds(resetPositions) {
-      const stageW = stage.clientWidth;
-      const stageH = stage.clientHeight;
-      clouds.forEach(function (c) {
-        const g = getGlobalBounds(c, stageW, stageH);
-        // Centro de cada nube anclado en fx/fy dentro del rango permitido
-        c.ax = Math.max(g.minX, Math.min(g.maxX, stageW * c.fx - c.el.offsetWidth / 2));
-        c.ay = Math.max(g.minY, Math.min(g.maxY, g.minY + (g.maxY - g.minY) * c.fy));
-        const b = getLocalBounds(c, stageW, stageH);
-        if (resetPositions) {
-          c.x = c.ax;
-          c.y = c.ay;
-        } else {
-          if (c.x < b.minX) c.x = b.minX;
-          if (c.x > b.maxX) c.x = b.maxX;
-          if (c.y < b.minY) c.y = b.minY;
-          if (c.y > b.maxY) c.y = b.maxY;
-        }
-        c.el.style.transform =
-          'translate3d(' + c.x.toFixed(1) + 'px, ' + c.y.toFixed(1) + 'px, 0)';
-      });
-    }
-
-    placeClouds(true);
-    window.addEventListener('resize', function () {
-      placeClouds(false);
-    });
-
+    const desktopQuery =
+      typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 720px)') : null;
     const reduceMotion =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
 
+    function clearInlineTransforms() {
+      chips.forEach(function (el) {
+        el.style.transform = '';
+      });
+    }
+
+    // Posiciones ancladas en las 4 esquinas (solo desktop >= 720px)
+    const anchors = [
+      { dx: 1, dy: 1 },   // chip 1: top-left
+      { dx: -1, dy: 1 },  // chip 2: top-right
+      { dx: 1, dy: -1 },  // chip 3: bottom-left
+      { dx: -1, dy: -1 }, // chip 4: bottom-right
+    ];
+
+    const stateItems = chips.map(function (el, idx) {
+      return {
+        el: el,
+        phase: idx * 1.45,
+        speed: 0.9 + (idx % 3) * 0.22,
+        ampX: 3.5,
+        ampY: 3,
+        anchor: anchors[idx % anchors.length],
+        paused: false,
+      };
+    });
+
+    stateItems.forEach(function (item) {
+      item.el.addEventListener('mouseenter', function () {
+        item.paused = true;
+      });
+      item.el.addEventListener('mouseleave', function () {
+        item.paused = false;
+      });
+      item.el.addEventListener('focusin', function () {
+        item.paused = true;
+      });
+      item.el.addEventListener('focusout', function () {
+        item.paused = false;
+      });
+    });
+
+    if (reduceMotion) {
+      clearInlineTransforms();
+      return;
+    }
+
+    let rafId = null;
     let lastTime = performance.now();
+
     function tick(now) {
+      const isDesktop = desktopQuery ? desktopQuery.matches : window.innerWidth >= 720;
+      if (!isDesktop) {
+        clearInlineTransforms();
+        rafId = null;
+        return;
+      }
+
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
 
-      const stageW = stage.clientWidth;
-      const stageH = stage.clientHeight;
-
-      clouds.forEach(function (c) {
-        if (c.paused) return;
-        const b = getLocalBounds(c, stageW, stageH);
-
-        c.x += c.vx * dt;
-        c.y += c.vy * dt;
-
-        if (c.x <= b.minX) {
-          c.x = b.minX;
-          c.vx = Math.abs(c.vx);
-        } else if (c.x >= b.maxX) {
-          c.x = b.maxX;
-          c.vx = -Math.abs(c.vx);
+      stateItems.forEach(function (item) {
+        if (!item.paused) {
+          item.phase += item.speed * dt;
         }
-
-        if (c.y <= b.minY) {
-          c.y = b.minY;
-          c.vy = Math.abs(c.vy);
-        } else if (c.y >= b.maxY) {
-          c.y = b.maxY;
-          c.vy = -Math.abs(c.vy);
-        }
-
-        c.el.style.transform =
-          'translate3d(' + c.x.toFixed(1) + 'px, ' + c.y.toFixed(1) + 'px, 0)';
+        const tx = Math.sin(item.phase) * item.ampX * item.anchor.dx;
+        const ty = Math.cos(item.phase * 0.85) * item.ampY * item.anchor.dy;
+        item.el.style.transform =
+          'translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0)';
       });
 
-      window.requestAnimationFrame(tick);
+      rafId = window.requestAnimationFrame(tick);
     }
 
-    window.requestAnimationFrame(tick);
+    function syncMode() {
+      const isDesktop = desktopQuery ? desktopQuery.matches : window.innerWidth >= 720;
+      if (isDesktop && rafId === null) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      } else if (!isDesktop) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        clearInlineTransforms();
+      }
+    }
+
+    syncMode();
+    if (desktopQuery && typeof desktopQuery.addEventListener === 'function') {
+      desktopQuery.addEventListener('change', syncMode);
+    } else {
+      window.addEventListener('resize', syncMode, { passive: true });
+    }
   }
 
   // Render inicial
   syncInputsFromState();
   renderAll(false);
+  initHeaderBrandReveal();
   initHeroClouds();
 }());

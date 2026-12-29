@@ -44,7 +44,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
   <!-- Encabezado -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Sweet Puffy — Inicio">
         <svg class="brand-cloud" viewBox="0 0 64 46" aria-hidden="true">
@@ -55,7 +55,7 @@
           <ellipse cx="42" cy="29.5" rx="3" ry="1.8" fill="#ffa8c7"/>
           <path d="M29 29.5c1.5 2 4.5 2 6 0" fill="none" stroke="#562f73" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
-        <span class="brand-text">
+        <span class="brand-text" aria-hidden="true">
           <span class="brand-name">Sweet <span>Puffy</span></span>
           <span class="brand-sub">Bombón de Nube</span>
         </span>
@@ -98,21 +98,16 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title">
+          <div class="hero-eyebrow">Malvavisco artesanal</div>
+          <h1 class="hero-title" id="hero-title">
             <span class="word-sweet">Sweet</span> <span class="word-puffy">Puffy</span>
           </h1>
-          <div class="hero-ribbon">Bombón de Nube · Malvavisco Artesanal</div>
 
           <p class="hero-lead">
             Malvaviscos cuadrados bien esponjosos, con textura de nube,
-            <strong>capas pastel multicolores</strong> y <strong>doble sabor en cada malva</strong>.
+            capas pastel multicolores y doble sabor en cada malva.
             Ideales para darte un gustito, regalar con tarjetita personalizada o sumar a tu comercio.
           </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#armar-pedido">Armar mi consulta</a>
-            <a class="btn btn-secondary" href="#personalizar">Diseñar tarjetita</a>
-          </div>
         </div>
 
         <div class="hero-media">
@@ -126,32 +121,35 @@
               >
               <ul class="hero-pills" aria-label="Características destacadas">
                 <li class="cloud-chip cloud-chip--1">
-                  <svg class="cloud-shape" viewBox="0 0 240 104" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M40 78 C16 78 6 65 10 50 C4 35 16 20 35 22 C42 8 64 4 79 14 C94 3 121 3 135 15 C151 5 174 8 183 22 C202 18 220 30 218 47 C231 55 228 74 209 78 C202 92 181 97 165 89 C150 100 122 100 106 90 C90 100 63 98 51 87 C45 90 40 86 40 78 Z"/>
-                  </svg>
+                  <span class="cloud-dot" aria-hidden="true"></span>
                   <span class="cloud-label">Textura súper aireada</span>
                 </li>
                 <li class="cloud-chip cloud-chip--2">
-                  <svg class="cloud-shape" viewBox="0 0 240 104" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M40 78 C16 78 6 65 10 50 C4 35 16 20 35 22 C42 8 64 4 79 14 C94 3 121 3 135 15 C151 5 174 8 183 22 C202 18 220 30 218 47 C231 55 228 74 209 78 C202 92 181 97 165 89 C150 100 122 100 106 90 C90 100 63 98 51 87 C45 90 40 86 40 78 Z"/>
-                  </svg>
-                  <span class="cloud-label">Sabores frutales surtidos</span>
+                  <span class="cloud-dot" aria-hidden="true"></span>
+                  <span class="cloud-label">Sabores frutales</span>
                 </li>
                 <li class="cloud-chip cloud-chip--3">
-                  <svg class="cloud-shape" viewBox="0 0 240 104" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M40 78 C16 78 6 65 10 50 C4 35 16 20 35 22 C42 8 64 4 79 14 C94 3 121 3 135 15 C151 5 174 8 183 22 C202 18 220 30 218 47 C231 55 228 74 209 78 C202 92 181 97 165 89 C150 100 122 100 106 90 C90 100 63 98 51 87 C45 90 40 86 40 78 Z"/>
-                  </svg>
+                  <span class="cloud-dot" aria-hidden="true"></span>
                   <span class="cloud-label">Mayorista a todo el país</span>
                 </li>
                 <li class="cloud-chip cloud-chip--4">
-                  <svg class="cloud-shape" viewBox="0 0 240 104" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M40 78 C16 78 6 65 10 50 C4 35 16 20 35 22 C42 8 64 4 79 14 C94 3 121 3 135 15 C151 5 174 8 183 22 C202 18 220 30 218 47 C231 55 228 74 209 78 C202 92 181 97 165 89 C150 100 122 100 106 90 C90 100 63 98 51 87 C45 90 40 86 40 78 Z"/>
-                  </svg>
-                  <span class="cloud-label">Sabor múltiple</span>
+                  <span class="cloud-dot" aria-hidden="true"></span>
+                  <span class="cloud-label">Doble sabor en capas</span>
                 </li>
               </ul>
             </div>
           </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary hero-btn-primary" href="#armar-pedido">Armar mi consulta</a>
+          <a class="btn btn-secondary hero-btn-secondary" href="#personalizar">
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5.5" width="18" height="13" rx="2.5"/>
+              <path d="m3.5 7 8.5 6 8.5-6"/>
+            </svg>
+            <span>Diseñar tarjetita</span>
+          </a>
         </div>
       </div>
     </section>
